@@ -37,7 +37,7 @@ def fetch_json(url: str = COINCAP_API_URL, timeout: int = REQUEST_TIMEOUT) -> di
     except HTTPError as exc:
         if exc.code in {401,403}  and not api_key:
             raise RuntimeError(
-                "Coincap API requires an API key. Please set the "f"{COINCAP_API_KEY} environment variable."
+                "Coincap API requires an API key. Please set the COINCAP_API_KEY environment variable."
             ) from exc
         raise RuntimeError(f"CoinCap API returned HTTP {exc.code}: {exc.reason}") from exc
     except URLError as exc:
