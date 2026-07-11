@@ -2,10 +2,10 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+import duckdb
 
 from src.config import (
     DB_PATH,
-    RAW_SCHEMA,
     SOURCE_CONTRACT, 
     SourceContract
 )
@@ -100,10 +100,10 @@ def ensure_raw_table(
     contract: SourceContract = SOURCE_CONTRACT,
 ) -> None:
     """Create the raw schema and table if they do not already exist."""
-    conn.execute(f"create schema if not exists {RAW_SCHEMA}")
+    conn.execute(f"create schema if not exists raw")
     conn.execute(
         f"""
-        create table if not exists {RAW_SCHEMA}.{contract.dataset_name} (
+        create table if not exists raw.{contract.dataset_name} (
             exchangeId varchar,
             name varchar,
             rank varchar,
@@ -130,7 +130,7 @@ def delete_existing_snapshot(
     """Remove previously loaded rows for the same immutable raw file."""
     conn.execute(
         f"""
-        delete from {RAW_SCHEMA}.{contract.dataset_name}
+        delete from raw.{contract.dataset_name}
         where source_file = ?
         """,
         [str(source_file)],
@@ -166,7 +166,7 @@ def insert_raw_rows(
 
     conn.executemany(
         f"""
-        insert into {RAW_SCHEMA}.{contract.dataset_name} (
+        insert into raw.{contract.dataset_name} (
             exchangeId,
             name,
             rank,
@@ -197,7 +197,7 @@ def load_json_to_duckdb(
 ) -> int:
     """Load one raw CoinCap JSON snapshot into the DuckDB raw schema."""
     source_path = raw_path or find_latest_raw_file(contract.raw_dir)
-    content = read_raw_payload(source_path)
+    content = read_raw_content(source_path)
     rows = build_raw_rows(content, source_path, contract=contract)
 
     conn = get_connection(db_path)
@@ -211,7 +211,7 @@ def load_json_to_duckdb(
 
     print(
         f"Loaded {inserted_count} rows from {source_path} "
-        f"into {RAW_SCHEMA}.{contract.dataset_name}"
+        f"into raw.{contract.dataset_name}"
     )
     return inserted_count
 

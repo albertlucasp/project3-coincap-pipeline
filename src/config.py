@@ -11,8 +11,6 @@ RAW_DATA_DIR = DATA_DIR / "raw"
 
 WAREHOUSE_DIR = ROOT / "warehouse"
 DB_PATH = WAREHOUSE_DIR / "coincap.duckdb"
-RAW_SCHEMA = "raw"
-RAW_EXCHANGES_TABLE = "coincap_exchanges"
 
 @dataclass
 class SourceContract:
@@ -22,7 +20,7 @@ class SourceContract:
     primary_key: tuple[str, ...]
 
 SOURCE_CONTRACT = SourceContract(
-    dataset_name=RAW_EXCHANGES_TABLE,
+    dataset_name="coincap_exchanges",
     raw_dir=RAW_DATA_DIR,
     data_key="data",
     primary_key=("exchangeId",),

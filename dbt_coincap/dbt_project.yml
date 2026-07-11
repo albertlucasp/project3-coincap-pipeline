@@ -1,0 +1,40 @@
+# Name your project! Project names should contain only lowercase characters
+# and underscores. A good package name should reflect your organization's
+# name or the intended use of these models
+name: 'dbt_coincap'
+version: '1.0.0'
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'dbt_coincap'
+
+# These configurations specify where dbt should look for different types of files.
+# The `model-paths` config, for example, states that models in this project can be
+# found in the "models/" directory. You probably won't need to change these!
+model-paths: ["models"] # dbt run -> looks in this folder
+analysis-paths: ["analyses"] # For adhoc analysis
+test-paths: ["tests"]  # dbt test -> looks for custom SQL tests in this folder
+seed-paths: ["seeds"] # dbt seed -> looks for small data to be loaded in this folder
+macro-paths: ["macros"] # looks for SQL functions to be imported
+snapshot-paths: ["snapshots"] # dbt snapshot -> looks for model specific
+target-path: target  # dbt compile / run / test -> looks for compiled SQL to run in the DB in this folder
+
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+
+# Configuring models
+# Full documentation: https://docs.getdbt.com/docs/configuring-models
+
+# In this example config, we tell dbt to build all models in the example/
+# directory as views. These settings can be overridden in the individual model
+# files using the `{{ config(...) }}` macro.
+models:
+  dbt_coincap:
+    # Config indicated by + and applies to all files under models/example/
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table

@@ -1,0 +1,38 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Raw data loaded from CoinCap API extracts.
+    schema: raw
+    tables:
+      - name: coincap_exchanges
+        description: One row per exchange per raw API snapshot file.
+        columns:
+          - name: exchangeId
+            description: CoinCap exchange identifier.
+            data_tests:
+              - not_null
+          - name: name
+            description: Exchange display name.
+          - name: rank
+            description: Exchange rank as delivered by CoinCap.
+          - name: percentTotalVolume
+            description: Percent of total tracked exchange volume.
+          - name: volumeUsd
+            description: Reported exchange volume in USD.
+          - name: tradingPairs
+            description: Number of trading pairs on the exchange.
+          - name: socket
+            description: Whether the exchange supports socket updates.
+          - name: exchangeUrl
+            description: Exchange website URL.
+          - name: updated
+            description: CoinCap update timestamp in Unix epoch milliseconds.
+          - name: source_file
+            description: Raw JSON file loaded into DuckDB.
+            data_tests:
+              - not_null
+          - name: api_timestamp
+            description: CoinCap response timestamp in Unix epoch milliseconds.
+          - name: loaded_at
+            description: Timestamp when the file was loaded into DuckDB.

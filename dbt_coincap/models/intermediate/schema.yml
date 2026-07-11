@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: int_coincap__latest_exchange_snapshot
+    description: Latest available CoinCap exchange snapshot from staging history.
+    columns:
+      - name: exchange_id
+        description: CoinCap exchange identifier.
+        data_tests:
+          - not_null
+          - unique
+      - name: api_timestamp
+        description: Snapshot timestamp selected as the latest API response timestamp.
+        data_tests:
+          - not_null
+      - name: source_file
+        description: Raw JSON file that produced the latest snapshot.
+        data_tests:
+          - not_null

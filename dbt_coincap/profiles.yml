@@ -1,0 +1,9 @@
+dbt_coincap:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../warehouse/coincap.duckdb
+    prod:
+      type: duckdb
+      path: ../warehouse/coincap.duckdb

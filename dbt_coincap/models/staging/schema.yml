@@ -1,0 +1,40 @@
+models:
+  - name: stg_coincap__exchanges
+    description: Cleaned CoinCap exchanges with renamed columns and typed values.
+    columns:
+      - name: exchange_id
+        description: CoinCap exchange identifier.
+        data_tests:
+          - not_null
+      - name: name
+        description: Exchange display name.
+        data_tests:
+          - not_null
+      - name: rank
+        description: Exchange rank within the snapshot.
+        data_tests:
+          - not_null
+      - name: percent_total_volume
+        description: Percent of total tracked exchange volume.
+      - name: volume_usd
+        description: Reported exchange volume in USD.
+      - name: trading_pairs
+        description: Number of trading pairs on the exchange.
+      - name: socket
+        description: Whether the exchange supports socket updates.
+      - name: exchange_url
+        description: Exchange website URL.
+      - name: updated_at
+        description: CoinCap update timestamp converted from epoch milliseconds.
+      - name: source_file
+        description: Raw JSON file loaded into DuckDB.
+        data_tests:
+          - not_null
+      - name: api_timestamp
+        description: CoinCap response timestamp converted from epoch milliseconds.
+        data_tests:
+          - not_null
+      - name: loaded_at
+        description: Timestamp when the source file was loaded into DuckDB.
+        data_tests:
+          - not_null

@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: mart_top_exchanges_by_volume
+    description: Dashboard-ready latest CoinCap exchanges ordered by reported USD volume.
+    columns:
+      - name: exchange_id
+        description: CoinCap exchange identifier.
+        data_tests:
+          - not_null
+          - unique
+      - name: exchange_name
+        description: Exchange display name.
+        data_tests:
+          - not_null
+      - name: rank
+        description: Exchange rank in the latest snapshot.
+        data_tests:
+          - not_null
+      - name: volume_usd
+        description: Reported exchange volume in USD.
+        data_tests:
+          - not_null
+      - name: snapshot_at
+        description: CoinCap API timestamp for the latest snapshot.
+        data_tests:
+          - not_null
+      - name: source_file
+        description: Raw JSON file that produced this latest snapshot.
+        data_tests:
+          - not_null
